@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard FlayPay</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="wrap">
+    <section class="shell glass">
+      <header class="header">
+        <h1 class="title">Dashboard FlayPay</h1>
+      </header>
+
+      <section class="top-progress glass inner">
+        <div class="progress-track">
+          <div class="progress-fill" id="topProgressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-meta" id="topProgressMeta">0% · $0 to go</div>
+      </section>
+
+      <section class="grid3">
+        <article class="card glass inner">
+          <div class="card-head">
+            <div class="card-name">Зарплата</div>
+            <button class="icon-btn" id="btnEditSalary" type="button" title="Редактировать базовую ставку">
+              <span class="icon">✎</span>
+            </button>
+          </div>
+
+          <div class="big-amount" id="salaryUsd">$125.00</div>
+          <div class="sub-amount" id="salaryVnd">3 125 000 VND</div>
+
+          <div class="mini-rows">
+            <div class="mini-row">
+              <span class="mini-k">Ставка</span>
+              <span class="mini-v" id="activeRate">2%</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">База</span>
+              <span class="mini-v" id="baseSalaryLabel">$125.00</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Внесено за неделю</span>
+              <span class="mini-v" id="weeklyDepositedLabel">$0</span>
+            </div>
+          </div>
+
+          <button class="pill" id="btnOpenDeposit" type="button">+ депозит</button>
+        </article>
+
+        <article class="card glass inner">
+          <div class="card-head">
+            <div class="card-name">Баланс</div>
+            <button class="icon-btn" id="btnEditBalance" type="button" title="Редактировать баланс">
+              <span class="icon">✎</span>
+            </button>
+          </div>
+
+          <div class="big-amount" id="balanceUsd">$0.00</div>
+          <div class="sub-amount" id="balanceVnd">0 VND</div>
+
+          <div class="balance-actions">
+            <button class="pill small" id="btnPlus" type="button">+</button>
+            <button class="pill small" id="btnMinus" type="button">−</button>
+          </div>
+
+          <div class="hint">Быстрое пополнение и снятие с тостом</div>
+        </article>
+
+        <article class="card glass inner">
+          <div class="card-head">
+            <div class="card-name">Текущий план</div>
+            <div class="dot"></div>
+          </div>
+
+          <div class="tier-rate" id="currentTierRate">2%</div>
+          <div class="tier-sub" id="currentTierLabel">Tier</div>
+
+          <div class="toggle-row">
+            <div class="toggle-label">Командный бонус +1%</div>
+            <label class="switch">
+              <input id="teamBonusToggle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="hint" id="tierHint">Активная ставка зависит от суммы за неделю</div>
+        </article>
+      </section>
+
+      <section class="grid4" id="tiersGrid"></section>
+
+      <section class="lower">
+        <article class="card glass inner">
+          <div class="card-head">
+            <div class="card-name">История по месяцам</div>
+          </div>
+          <div class="months" id="monthsRow"></div>
+        </article>
+
+        <article class="card glass inner">
+          <div class="card-head">
+            <div class="card-name">Наши цели</div>
+            <button class="pill small" id="btnAddGoal" type="button">Добавить цель</button>
+          </div>
+
+          <div class="goals-progress glass soft" id="goalsOverall">
+            <div class="goals-progress-fill" id="goalsOverallFill" style="width:0%"></div>
+          </div>
+
+          <div class="goals-list" id="goalsList"></div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true">
+    <div class="toast-inner glass">Готово</div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Modal</div>
+        <button class="icon-btn" id="modalClose" type="button" title="Закрыть">
+          <span class="icon">✕</span>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-foot">
+        <button class="pill ghost" id="modalCancel" type="button">Отмена</button>
+        <button class="pill" id="modalOk" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
